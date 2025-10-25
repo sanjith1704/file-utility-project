@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate File Utility App</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --primary-dark: #FF5252;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --purple: #9D4EDD;
+            --pink: #FF5C8D;
+            --blue: #4361EE;
+            --green: #06D6A0;
+            --light: #F8F9FA;
+            --dark: #212529;
+            --card-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            --hover-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            --border: #E9ECEF;
+            --gradient-1: linear-gradient(135deg, #FF6B6B 0%, #FF5C8D 100%);
+            --gradient-2: linear-gradient(135deg, #4ECDC4 0%, #06D6A0 100%);
+            --gradient-3: linear-gradient(135deg, #FFD166 0%, #FF9E6D 100%);
+            --gradient-4: linear-gradient(135deg, #9D4EDD 0%, #4361EE 100%);
+            --gradient-5: linear-gradient(135deg, #FF5C8D 0%, #9D4EDD 100%);
+            --gradient-6: linear-gradient(135deg, #4361EE 0%, #4ECDC4 100%);
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            --gradient-header: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--gradient-bg);
+            background-attachment: fixed;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 50px 30px;
+            background: var(--gradient-header);
+            border-radius: 25px;
+            color: white;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            animation: shimmer 8s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(30deg) translateX(-100px); }
+            100% { transform: rotate(30deg) translateX(100px); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+        }
+
+        .feature-card:nth-child(1)::before {
+            background: var(--gradient-1);
+        }
+        .feature-card:nth-child(2)::before {
+            background: var(--gradient-2);
+        }
+        .feature-card:nth-child(3)::before {
+            background: var(--gradient-3);
+        }
+        .feature-card:nth-child(4)::before {
+            background: var(--gradient-4);
+        }
+        .feature-card:nth-child(5)::before {
+            background: var(--gradient-5);
+        }
+        .feature-card:nth-child(6)::before {
+            background: var(--gradient-6);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--hover-shadow);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 20px;
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-card:nth-child(1) .feature-icon {
+            background: var(--gradient-1);
+            color: white;
+        }
+        .feature-card:nth-child(2) .feature-icon {
+            background: var(--gradient-2);
+            color: white;
+        }
+        .feature-card:nth-child(3) .feature-icon {
+            background: var(--gradient-3);
+            color: white;
+        }
+        .feature-card:nth-child(4) .feature-icon {
+            background: var(--gradient-4);
+            color: white;
+        }
+        .feature-card:nth-child(5) .feature-icon {
+            background: var(--gradient-5);
+            color: white;
+        }
+        .feature-card:nth-child(6) .feature-icon {
+            background: var(--gradient-6);
+            color: white;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 15px;
+            position: relative;
+            font-weight: 700;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 4px;
+            border-radius: 4px;
+        }
+
+        .feature-card:nth-child(1) h2::after {
+            background: var(--gradient-1);
+        }
+        .feature-card:nth-child(2) h2::after {
+            background: var(--gradient-2);
+        }
+        .feature-card:nth-child(3) h2::after {
+            background: var(--gradient-3);
+        }
+        .feature-card:nth-child(4) h2::after {
+            background: var(--gradient-4);
+        }
+        .feature-card:nth-child(5) h2::after {
+            background: var(--gradient-5);
+        }
+        .feature-card:nth-child(6) h2::after {
+            background: var(--gradient-6);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            flex-grow: 1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.05rem;
+        }
+
+        input[type="file"], select {
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            background-color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input[type="file"]::file-selector-button {
+            padding: 12px 20px;
+            margin-right: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .feature-card:nth-child(1) input[type="file"]::file-selector-button {
+            background: var(--gradient-1);
+            color: white;
+        }
+        .feature-card:nth-child(2) input[type="file"]::file-selector-button {
+            background: var(--gradient-2);
+            color: white;
+        }
+        .feature-card:nth-child(3) input[type="file"]::file-selector-button {
+            background: var(--gradient-3);
+            color: white;
+        }
+        .feature-card:nth-child(4) input[type="file"]::file-selector-button {
+            background: var(--gradient-4);
+            color: white;
+        }
+        .feature-card:nth-child(5) input[type="file"]::file-selector-button {
+            background: var(--gradient-5);
+            color: white;
+        }
+        .feature-card:nth-child(6) input[type="file"]::file-selector-button {
+            background: var(--gradient-6);
+            color: white;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        input[type="file"]:focus, select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.3);
+        }
+
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+            height: 10px;
+            border-radius: 5px;
+            background: #E9ECEF;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .feature-card:nth-child(5) input[type="range"]::-webkit-slider-thumb {
+            background: var(--gradient-5);
+        }
+
+        .file-list {
+            margin-top: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 2px dashed var(--border);
+            border-radius: 15px;
+            padding: 15px;
+            background-color: rgba(248, 249, 250, 0.7);
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background-color: white;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .file-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .file-name {
+            font-size: 1rem;
+            color: var(--dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-right: 10px;
+            font-weight: 500;
+        }
+
+        .file-size {
+            font-size: 0.9rem;
+            color: #6c757d;
+            white-space: nowrap;
+            margin-left: auto;
+            margin-right: 15px;
+            font-weight: 500;
+        }
+
+        .remove-file-btn {
+            background: none;
+            border: none;
+            color: #FF6B6B;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 6px;
+            line-height: 1;
+            transition: all 0.2s;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .remove-file-btn:hover {
+            background-color: rgba(255, 107, 107, 0.1);
+            color: #FF5252;
+            transform: scale(1.1);
+        }
+
+        button[type="submit"] {
+            padding: 18px 25px;
+            color: white;
+            font-weight: 700;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: 1.1rem;
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature-card:nth-child(1) button[type="submit"] {
+            background: var(--gradient-1);
+        }
+        .feature-card:nth-child(2) button[type="submit"] {
+            background: var(--gradient-2);
+        }
+        .feature-card:nth-child(3) button[type="submit"] {
+            background: var(--gradient-3);
+        }
+        .feature-card:nth-child(4) button[type="submit"] {
+            background: var(--gradient-4);
+        }
+        .feature-card:nth-child(5) button[type="submit"] {
+            background: var(--gradient-5);
+        }
+        .feature-card:nth-child(6) button[type="submit"] {
+            background: var(--gradient-6);
+        }
+
+        button[type="submit"]::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        button[type="submit"]:hover::before {
+            left: 100%;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(-2px);
+        }
+
+        .range-value {
+            text-align: center;
+            font-weight: 700;
+            margin-top: 8px;
+            font-size: 1.2rem;
+        }
+
+        .feature-card:nth-child(5) .range-value {
+            color: #FF5C8D;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 70px;
+            padding: 30px;
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            background: rgba(0,0,0,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .feature-card {
+                padding: 25px;
+            }
+            
+            header {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Custom scrollbar */
+        .file-list::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .file-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .file-list::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 10px;
+        }
+
+        .file-list::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Floating animation for cards */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .feature-card {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .feature-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .feature-card:nth-child(3) {
+            animation-delay: 1s;
+        }
+        .feature-card:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+        .feature-card:nth-child(5) {
+            animation-delay: 2s;
+        }
+        .feature-card:nth-child(6) {
+            animation-delay: 2.5s;
+        }
+
+        /* Particle background effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: float-particle 15s infinite linear;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <header>
+            <h1>Ultimate File Utility Pro</h1>
+            <p class="subtitle">Transform your files with our powerful, colorful, and intuitive toolkit</p>
+        </header>
+
+        <div class="features-grid">
+            <!-- 1. Merge PDFs -->
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-object-group"></i></div>
+                <h2>Merge PDFs</h2>
+                <form action="/merge" method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Select one or more PDF files:</label>
+                        <input type="file" name="files" accept=".pdf" multiple required data-list-id="merge-file-list" id="merge-files-input">
+                        <div class="file-list" id="merge-file-list"></div>
+                    </div>
+                    <button type="submit">
+                        <i class="fas fa-object-group"></i>
+                        <span>Merge PDFs</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 2. Compress PDF Size -->
+             <div class="feature-card">
+                 <div class="feature-icon"><i class="fas fa-file-zipper"></i></div>
+                 <h2>Compress PDF Size</h2>
+                 <form action="/compress-pdf" method="POST" enctype="multipart/form-data">
+                     <div class="form-group">
+                         <label>Select a PDF to compress:</label>
+                         <input type="file" name="file" accept=".pdf" required data-list-id="compress-pdf-file-list" id="compress-pdf-file-input">
+                         <div class="file-list" id="compress-pdf-file-list"></div>
+                     </div>
+                     <div class="form-group">
+                         <label>Compression Level:</label>
+                         <select name="level">
+                             <option value="default">Default (Balanced)</option>
+                             <option value="screen">Screen (Smallest Size)</option>
+                             <option value="ebook">Ebook (Good Balance)</option>
+                             <option value="printer">Printer (High Quality)</option>
+                             <option value="prepress">Prepress (Best Quality)</option>
+                         </select>
+                     </div>
+                     <button type="submit">
+                         <i class="fas fa-file-zipper"></i>
+                         <span>Compress PDF</span>
+                     </button>
+                 </form>
+             </div>
+
+            <!-- 3. Create Zip Archive -->
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-file-archive"></i></div>
+                <h2>Create Zip Archive</h2>
+                <form action="/compress" method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Select one or more files to zip:</label>
+                        <input type="file" name="files" multiple required data-list-id="compress-file-list" id="compress-files-input">
+                        <div class="file-list" id="compress-file-list"></div>
+                    </div>
+                    <button type="submit">
+                        <i class="fas fa-file-archive"></i>
+                        <span>Compress Files</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 4. Convert Image Format -->
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-exchange-alt"></i></div>
+                <h2>Convert Image Format</h2>
+                <form action="/convert" method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Select an image to convert:</label>
+                        <input type="file" name="file" accept="image/*" required data-list-id="convert-file-list" id="convert-file-input">
+                        <div class="file-list" id="convert-file-list"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Convert to:</label>
+                        <select name="format">
+                            <option value="jpeg">JPG</option>
+                            <option value="png">PNG</option>
+                            <option value="gif">GIF</option>
+                        </select>
+                    </div>
+                    <button type="submit">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Convert Image</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 5. Compress Image Size -->
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-compress-alt"></i></div>
+                <h2>Compress Image (Reduce Size)</h2>
+                <form action="/compress-image" method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Select an image to compress (JPG or PNG):</label>
+                        <input type="file" name="file" accept="image/jpeg,image/png" required data-list-id="compress-image-file-list" id="compress-image-file-input">
+                        <div class="file-list" id="compress-image-file-list"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quality: <span id="quality-value">75</span>% (10=low, 95=high)</label>
+                        <input type="range" name="quality" min="10" max="95" value="75" id="quality-slider">
+                    </div>
+                    <button type="submit">
+                       <i class="fas fa-compress-alt"></i>
+                        <span>Compress Image</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 6. Convert Images to PDF -->
+            <div class="feature-card">
+                 <div class="feature-icon"><i class="fas fa-file-pdf"></i></div>
+                <h2>Convert Images to PDF</h2>
+                <form action="/images-to-pdf" method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Select one or more images (JPG, PNG):</label>
+                        <input type="file" name="files" accept="image/jpeg,image/png" multiple required data-list-id="images-to-pdf-file-list" id="images-to-pdf-files-input">
+                        <div class="file-list" id="images-to-pdf-file-list"></div>
+                    </div>
+                    <button type="submit">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Create PDF</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <p>Ultimate File Utility Pro &copy; 2025 | Powered by AWS</p>
+        </footer>
+    </div>
+
+    <script>
+        // Store master file lists globally
+        const masterFileLists = {};
+
+        // Create particle background
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 5 and 20px
+                const size = Math.random() * 15 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                
+                // Random animation duration
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random delay
+                const delay = Math.random() * 5;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Function to display selected files
+        function updateFileListDisplay(inputElement, fileListId) {
+            const fileListContainer = document.getElementById(fileListId);
+            if (!fileListContainer) {
+                 console.error(`Element with ID ${fileListId} not found.`);
+                 return;
+             }
+            fileListContainer.innerHTML = '';
+
+            const currentFiles = masterFileLists[inputElement.id] || [];
+
+            if (currentFiles.length > 0) {
+                currentFiles.forEach((file, index) => {
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+
+                    const fileName = document.createElement('span');
+                    fileName.className = 'file-name';
+                    fileName.textContent = file.name;
+                    fileName.title = file.name;
+
+                    const fileSize = document.createElement('span');
+                    fileSize.className = 'file-size';
+                    fileSize.textContent = formatFileSize(file.size);
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'remove-file-btn';
+                    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    removeBtn.type = 'button';
+                    removeBtn.onclick = () => removeFileFromList(index, inputElement.id, fileListId);
+
+                    fileItem.appendChild(fileName);
+                    fileItem.appendChild(fileSize);
+                    fileItem.appendChild(removeBtn);
+                    fileListContainer.appendChild(fileItem);
+                });
+            } else {
+                const emptyMessage = document.createElement('div');
+                emptyMessage.className = 'file-item';
+                emptyMessage.textContent = 'No files selected';
+                emptyMessage.style.justifyContent = 'center';
+                emptyMessage.style.color = '#6c757d';
+                fileListContainer.appendChild(emptyMessage);
+            }
+        }
+
+        // Function to handle file selection
+        function handleFileSelection(event) {
+            const inputElement = event.target;
+            const fileListId = inputElement.dataset.listId;
+             if (!fileListId) {
+                 console.error("Input element missing data-list-id attribute:", inputElement);
+                 return;
+             }
+            const newlySelectedFiles = Array.from(inputElement.files);
+
+            if (!masterFileLists[inputElement.id]) {
+                masterFileLists[inputElement.id] = [];
+            }
+
+            let currentFiles = masterFileLists[inputElement.id];
+
+             if (!inputElement.multiple) {
+                 currentFiles = newlySelectedFiles;
+             } else {
+                 const filesToAdd = newlySelectedFiles.filter(newFile =>
+                     !currentFiles.some(existingFile =>
+                         existingFile.name === newFile.name && existingFile.size === newFile.size
+                     )
+                 );
+                 currentFiles = currentFiles.concat(filesToAdd);
+             }
+
+             masterFileLists[inputElement.id] = currentFiles;
+
+            const dataTransfer = new DataTransfer();
+            masterFileLists[inputElement.id].forEach(file => dataTransfer.items.add(file));
+            inputElement.files = dataTransfer.files;
+
+            updateFileListDisplay(inputElement, fileListId);
+        }
+
+        // Function to remove a file from the list
+        function removeFileFromList(indexToRemove, inputId, fileListId) {
+             const inputElement = document.querySelector(`input[id="${inputId}"]`);
+             if (!inputElement) return;
+
+            if (!masterFileLists[inputId]) return;
+
+            masterFileLists[inputId].splice(indexToRemove, 1);
+
+            const dataTransfer = new DataTransfer();
+            masterFileLists[inputId].forEach(file => dataTransfer.items.add(file));
+            inputElement.files = dataTransfer.files;
+
+            updateFileListDisplay(inputElement, fileListId);
+        }
+
+        // Helper function to format file size
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Add event listeners to all file inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create particle background
+            createParticles();
+            
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            fileInputs.forEach(input => {
+                if (!input.id) {
+                    const baseId = input.name || 'file-input';
+                    let counter = 0;
+                    let potentialId = `${baseId}-${counter}`;
+                    while (document.getElementById(potentialId)) {
+                        counter++;
+                        potentialId = `${baseId}-${counter}`;
+                    }
+                    input.id = potentialId;
+                 }
+                 
+                 const listId = input.dataset.listId;
+                 if (!listId) {
+                     console.warn("Input element missing data-list-id, file preview may not work:", input);
+                     return;
+                 }
+
+                input.addEventListener('change', handleFileSelection);
+
+                updateFileListDisplay(input, listId);
+            });
+
+            // Quality range display
+            const qualityRange = document.getElementById('quality-slider');
+            const qualityValue = document.getElementById('quality-value');
+            if (qualityRange && qualityValue) {
+                qualityRange.addEventListener('input', function() {
+                    qualityValue.textContent = this.value;
+                });
+                qualityValue.textContent = qualityRange.value;
+            }
+
+            // Initialize empty file lists display only if they are truly empty
+             const fileLists = document.querySelectorAll('.file-list');
+             fileLists.forEach(list => {
+                 const inputId = Object.keys(masterFileLists).find(key => {
+                     const inputEl = document.getElementById(key);
+                     return inputEl && inputEl.dataset.listId === list.id;
+                 });
+                 const hasFiles = inputId && masterFileLists[inputId] && masterFileLists[inputId].length > 0;
+
+                 if (!hasFiles && list.children.length === 0) {
+                     const emptyMessage = document.createElement('div');
+                     emptyMessage.className = 'file-item';
+                     emptyMessage.textContent = 'No files selected';
+                     emptyMessage.style.justifyContent = 'center';
+                     emptyMessage.style.color = '#6c757d';
+                     list.appendChild(emptyMessage);
+                 }
+             });
+        });
+    </script>
+</body>
+</html>
